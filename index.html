@@ -1,0 +1,196 @@
+<！-- ★ 左上角头像铭牌 ★ -->
+<div<div 风格="位置"位置：绝对；上：60px；左：10px；z索引：999；显示：弯曲；对齐项目：居中；间距：8px；style">style="位置：绝对；顶部：60px；左侧：10px；z索引：999；显示：弯曲；对齐项目：居中；间距：8px；">"位置：绝对；上：60px；左：10px；z索引：999；显示：柔性；对齐项目：中心；间隙：8px；">
+<! -- 旋转光环头像 --><! -- 旋转光环头像 -->
+<div 风格=“”>位置：相对；宽度：60px；高度：60px；div>=<div">
+<div 风格=div位置：绝对；插入：-3px；边界半径：50%；背景：圆锥梯度风格位置：绝对；插图：-3px；边界半径：50%；背景：圆锥梯度(var(-prim)，var(-sec)，var(-prim))；动画：旋转2s线性无限；="位置：绝对；插图：-3px；边界半径：50%；背景：圆锥梯度(var(-prim)、var(-sec)、var(-prim))；动画：旋转2s线性无限；"--prim)、var(--Sec)、var(--prim))；动画：旋转2s线性无限；"></"--prim)，var(--Sec)，var(--prim))；动画：旋转2s线性无限；">位置：绝对；插入：-3px；边界半径：50div>div，div(--prim))；风格="位置s绝对的插图；">风格div>
+<IMG src=伊姆加尔特=srcstyle="你的头像URL"position:alt="亡お"：100%风格="位置：相对；宽度：100%；高度：100%；边框半径：50%；边框：2px实体#000；对象适合：封面；"：2px solid#000；object-fit:cover；">altimg="亡お"=风格"=位置：相对；宽度：100%；高度position:100%；边境公路；"：位置%；相对的：宽度%；border-radius:50>：50%
+</div></div>
+<！--VIP钻石+名字--><！--VIP钻石+名字-->
+<SVG 宽度=SVGheight=宽度Viewbox="002424">高度路径="18"=检视方块fill="002424"><路径><SVG="002424"=>d=路径D="M12L4h16L12zm020l8-7H4l87zm0-4l6-5H6l65z">"M122L49h16L122zm020l8-7H4l87zm0-4l6-5H6l65z"填满="#ffaa00"=/></=SVG>高度svg>
+<跨度 风格=跨度font-size：风格px；font-weight：粗体；背景：var(--neon)；-webkit-background-clipfont-size:16px；font-weight：粗体；背景：var(--neon)；-webkit-background-clip：文本；-webkit-text-fill-color：透明；文本阴影：003px#000；字母间距：1px；="font-size:16px；font-weight：粗体；背景：var(--neon)；-webkit-background-clip：文本；-webkit-text-fill-color：透明；文本阴影：003px#000；字母间距：1px；"：003px#000；字母间距：1px；">亡诘字体大小：16px；字体粗细：粗体；背景：var(--neon)；-webkit-background-clip：文本；-webkit-text-fill-color：透明；文本阴影：003px#000；字母间距：1px；跨度"：003px#000；字母间距：1px；">亡お字体大小span><跨度：16
+<svg<SVG<=SVGheight=宽度检视方块="><SVG<SVG="002424"=>检视方块=路径D="M12L4h16L12zm020l8-7H4l87zm0-4l6-5H6l65z">"002424"=>检视方块=路径D="M12L4h16L12zm020l8-7H4l87zm0-4l6-5H6l65z"><=宽度Viewbox="002424">宽度路径高度="18"高度="18"></=路径SVG>svg>
+</div>
+<风格>@keyframes>@keyframes 旋转{to{transform:rotate(360度)}}@keyframesstyle>旋转样式到spin{to{transform:rotate(360度)}}</风格>
+<!DOCTYPE html>
+<html lang="zh"><head>
+<meta charset="utf-8">
+<title>亡お的商店 - CYBER STORE</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap');
+  :root{
+    --prim:#ff00ff;--sec:#00ffff;--dark:#000;--glow:0 0 8px;
+    --neon:linear-gradient(45deg,#ff00ff,#00ffff,#ff00ff);
+  }
+  body{margin:0;background:var(--dark);color:#fff;font-family:'Orbitron',Arial,Helvetica,sans-serif;overflow:hidden;perspective:800px}
+  canvas{position:fixed;inset:0;z-index:-9}
+  /* 顶部 VIP 霓虹条 */
+  .vip-bar{position:relative;padding:15px;font-size:22px;letter-spacing:4px;text-align:center;background:var(--neon);background-size:400% 400%;animation:glowBar 3s linear infinite;text-shadow:0 0 10px #000}
+  @keyframes glowBar{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  /* 3D 商品舱 */
+  .deck{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;padding:30px 10px;transform-style:preserve-3d}
+  .item{position:relative;width:160px;height:220px;transform-style:preserve-3d;transition:transform .4s}
+  .item:hover{transform:rotateY(15deg) rotateX(10deg) translateZ(20px)}
+  .item-face{position:absolute;width:100%;height:100%;backface-visibility:hidden;border:2px solid var(--prim);border-radius:12px;background:#1118;box-shadow:var(--glow) var(--prim)}
+  .item-face.front{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px}
+  .item img{width:100%;border-radius:6px}
+  .price{color:var(--sec);font-size:18px}
+  .buy-btn{width:100%;background:var(--neon);border:none;padding:8px;border-radius:6px;font-weight:bold;cursor:pointer;transition:.3s}
+  .buy-btn:hover{filter:brightness(1.3)}
+  /* 悬浮 QQ */
+  .qq{position:fixed;bottom:20px;right:20px;background:var(--prim);color:#000;padding:10px 15px;border-radius:30px;font-size:14px;text-decoration:none;animation:shake 2s infinite}
+  @keyframes shake{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  /* 发货舱 */
+  .dock{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);background:#000;border:2px solid var(--prim);border-radius:10px;padding:20px;width:280px;text-align:center;z-index:999;transition:transform .3s}
+  .dock.show{transform:translate(-50%,-50%) scale(1)}
+  .progress{background:#222;height:6px;border-radius:3px;margin:10px 0;overflow:hidden}
+  .bar{height:100%;background:var(--neon);width:0%;transition:width 2s}
+  .countdown{font-size:12px;color:var(--sec)}
+  /* 音乐控制 */
+  .music{position:fixed;bottom:20px;left:20px;background:#0008;border:1px solid var(--prim);border-radius:6px;padding:6px;z-index:999}
+  .music select{background:#222;color:#fff;border:1px solid var(--prim);border-radius:4px;padding:4px}
+  .music button{background:var(--prim);border:none;padding:4px 8px;border-radius:4px;cursor:pointer}
+  /* 可视化频谱 */
+  #spectrum{position:fixed;bottom:0;left:0;height:60px;width:100%;z-index:-1;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas><canvas id="spectrum"></canvas>
+<div class="vip-bar">✦ VIP SPECIAL · 亡お的商店 · VIP SPECIAL ✦</div>
+
+<div class="deck">
+  <!-- 商品1 -->
+  <div class="item">
+    <div class="item-face front">
+      <img src="https://i.imgur.com/8Jg2L2n.png" alt="">
+      <div>赛博头像包×50</div>
+      <div class="price">￥9.9</div>
+      <button class="buy-btn" onclick="buy(0,'CYB3R','head50.zip')">立即购买</button>
+    </div>
+  </div>
+  <!-- 商品2 -->
+  <div class="item">
+    <div class="item-face front">
+      <img src="https://i.imgur.com/8Jg2L2n.png" alt="">
+      <div>霓虹壁纸包×100</div>
+      <div class="price">￥19.9</div>
+      <button class="buy-btn" onclick="buy(1,'N30N','wp100.zip')">立即购买</button>
+    </div>
+  </div>
+  <!-- 商品3 -->
+  <div class="item">
+    <div class="item-face front">
+      <img src="https://i.imgur.com/8Jg2L2n.png" alt="">
+      <div>Lo-Fi 音乐素材</div>
+      <div class="price">￥29.9</div>
+      <button class="buy-btn" onclick="buy(2,'LOFI','lofi.zip')">立即购买</button>
+    </div>
+  </div>
+  <!-- 商品4 -->
+  <div class="item">
+    <div class="item-face front">
+      <img src="https://i.imgur.com/8Jg2L2n.png" alt="">
+      <div>代码特效包</div>
+      <div class="price">￥39.9</div>
+      <button class="buy-btn" onclick="buy(3,'CODE','fx.zip')">立即购买</button>
+    </div>
+  </div>
+</div>
+
+<a class="qq" href="http://wpa.qq.com/msgrd?v=3&amp;uin=你的QQ号&amp;site=qq&amp;menu=yes" target="_blank">售后QQ</a>
+
+<!-- 发货舱 -->
+<div class="dock" id="dock">
+  <div id="dockTitle">提取舱已开启</div>
+  <div>提取码：<span id="code">----</span></div>
+  <button onclick="copyCode()">复制</button>
+  <a id="downLink" href="#" target="_blank"><button>下载文件</button></a>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <div class="countdown" id="cd">剩余时间：300 秒</div>
+</div>
+
+<!-- 音乐 -->
+<div class="music">
+  <select id="songSel">
+    <option value="0">Cyberpunk</option>
+    <option value="1">霓虹夜雨</option>
+    <option value="2">Lo-Fi Chill</option>
+    <option value="3">樱花落</option>
+    <option value="4">星际回响</option>
+    <option value="5">故障灵魂</option>
+    <option value="6">Rain City</option>
+    <option value="7">Future Funk</option>
+  </select>
+  <button onclick="togglePlay()">▶️</button>
+</div>
+
+<script>
+/* 背景粒子+彩虹频闪 */
+const canvas=document.getElementById('bg'),ctx=canvas.getContext('2d');
+canvas.width=window.innerWidth;canvas.height=window.innerHeight;
+const particles=[],colors=['#ff00ff','#00ffff','#ffaa00','#ff0066'];
+for(let i=0;i<120;i++)particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2+1,sp:Math.random()*1+0.5,angle:Math.random()*Math.PI*2,color:colors[Math.floor(Math.random()*colors.length)]});
+function animate(){
+  ctx.fillStyle='rgba(0,0,0,0.08)';ctx.fillRect(0,0,canvas.width,canvas.height);
+  particles.forEach(p=>{
+    p.x+=Math.cos(p.angle)*p.sp;p.y+=Math.sin(p.angle)*p.sp;
+    if(p.x<0||p.x>canvas.width)p.x=Math.random()*canvas.width;
+    if(p.y<0||p.y>canvas.height)p.y=Math.random()*canvas.height;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=p.color;ctx.shadowBlur=15;ctx.shadowColor=p.color;ctx.fill();ctx.shadowBlur=0;
+  });requestAnimationFrame(animate);
+}animate();window.addEventListener('resize',()=>{canvas.width=window.innerWidth;canvas.height=window.innerHeight;});
+
+/* 雪花 */
+const snowC=document.createElement('canvas'),sCtx=snowC.getContext('2d');
+snowC.style.cssText='position:fixed;inset:0;z-index:-2;pointer-events:none';
+文档文档。身体。appendChild(SNOWC)；正文.appendChild(SNOWC)；
+snowCsnoc。宽度=窗口.内部宽度；雪。高度=窗口。内部高度；宽度=窗口。innerWidth；雪花.高度=窗.内高度；
+Const常数薄片=[]；用于(让i=0；我<80；我++)薄片.推({x：数学.随机()*雪。宽度，y：数学.随机()*雪。高度，r：数学.随机()*3+1，d：数学.随机()*1+0.5，o：数学.随机()*0.6+0.2})；薄片=[]；为(让我=0；我<80；我++)薄片.推({x：数学.随机()*雪。宽度，y：数学.随机()*雪。高度，r：数学.随机()*3+1，d：数学.随机()*1+0.5，o：数学.随机()*0.6+0.2})；
+功能函数降雪(){降雪(){
+sCtx.ClearRect(0，0，雪域宽度，雪域高度)；sCtx.fillStyle='rgba(255，255，255，0.8)'；sCtx.clearRect(0，0，雪域宽度，雪域高度)；sCtx.fillStyle='rgba(255，255，255，0.8)'；
+薄片.foreach(f=>{sCtx.beginPath()；sCtx.弧(f.X、F.y，F.R，0，数学.Pi*2)；sCtx.globalAlpha=F.O；sCtx.填满()；F.Y+=f.D；f.x+=数学.罪恶(f.y*0.02)*0.5;如果(F.Y>SNOWC.高度){F.Y=0；f.x=数学.随机()*SNOWC.宽度；}})；薄片.foreach(f=>{sCtx.beginPath()；sCtx.弧(f.X、F.y，F.R，0，数学.Pi*2)；sCtx.globalAlpha=F.O；sCtx.填满()；F.Y+=f.D；f.x+=数学.罪恶(f.y*0.02)*0.5;如果(F.Y>SNOWC.高度){F.Y=0；f.x=数学.随机()*SNOWC.宽度；}})；
+requestAnimationFrame；
+}降雪()}降雪()；
+
+/* 购买→发货舱 */
+let让cdInterval；cdInterval；
+功能功能购买(ID、代码、文件){购买(ID、代码、文件){
+常数驳接=文档。getElementById('码头')，bar=文档.getElementById('条形图')，CD=文档.getElementById('cd')，向下=文档。getElementById('下行')；常量dock=文件.getElementById('码头')，bar=文件.getElementById('条形图')，CD=文档.getElementById('cd')，向下=文档。getElementById('下行')；
+文件。getElementById('代码').textContent=代码；文件.getElementById('代码').textContent=代码；
+向下.href='https://ghcdn.jsdelivr.net/gh/你的用户名/你的仓库/files/${file}'；向下.href='https://ghcdn.jsdelivr.net/gh/你的用户名/你的仓库/文件/${file}'；
+码头。classList。添加('显示')；条.风格。宽度='100%'；设T=300；停靠.classList。添加('显示')；酒吧。风格。宽度='100%'；设T=300；
+CD.textContent='剩余时间：${t}秒'；cd.textContent='剩余时间：${t}秒'；
+clearInterval(cdInterval)；clearInterval(cdInterval)；
+cdInterval=setInterval(()=>{cdInterval=setInterval(()=>{
+t--；cd.textContent='剩余时间：${t}秒'；t--；cd.textContent='剩余时间：${t}秒'；
+如果(t<=0){clearInterval(cdInterval)；停靠.classList。移除('显示')；酒吧。风格。宽度="0%"；}如果(t<=0){clearInterval(cdInterval)；停靠.classList.删除('显示')；条。风格。宽度=“0%”；}
+},1000);
+}
+函数函数复制码(){复制码(){
+领航员。剪贴板。WRITETEXT(文档。getElementById('代码').textContent)。然后(()=>警示('提取码已复制！'))；领航员。剪贴板。WRITETEXT(文件。getElementById('代码').textContent)。然后(()=>警示('提取码已复制！'))；
+}
+
+/* 音乐+可视化频谱 */
+Const常量音频=新建音频()，分析器=(()=>{常量ac=新建(窗户.AudioContext||窗户.WebkitAudioContext)()，src=交流电.createMediaElementSource(音频)；常量an=交流电.createAnalyzer()；ans.fftSize=256；src.连接(答)；src.连接(交流电.目的地)；返回an；})()；音频=新的音频()，分析仪=(()=>{常数交流电=新的(窗户.AudioContext||窗户.webkitAudioContext)()，src=交流电.createMediaElementSource(音频)；常量an=交流电.createAnalyzer()；ans.fftSize=256；src.连接(答)；src.连接(交流电.目的地)；返回an；})()；
+constconst光谱=文件.getElementById('频谱').getContext('2d')，dataArray=新的Uint8Array(分析仪.frequencyBinCount)；光谱=文档。getElementById('频谱').getContext('2d')，dataArray=新的Uint8Array(分析仪.frequencyBinCount)；
+constConst歌曲=[歌曲=[
+'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3''https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3''https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
+'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3''https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
+'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3''https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',
+'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3''https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3',
+'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3''https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3',
+'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3''https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3',
+'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3'
+];
+函数函数togglePlay(){togglePlay(){
+如果(音频.暂停){音频。src=歌曲[文档.getElementById('songSel').值]；音频。播放()；}否则{音频。暂停()；}如果(音频.已暂停){音频.src=歌曲[文件.getElementById('songSel').值]；音频。播放()；}否则{音频。暂停()；}
+}
+函数函数visSpectrum(){visSpectrum(){
+分析仪。getByteFrequencyData(dataArray)；光谱。clearRect(0，0，光谱.帆布.宽度、光谱。 帆布。 高度)；分析仪。getByteFrequencyData(dataArray)；光谱。clearRect(0，0，光谱.帆布。 宽度、光谱。 帆布。 高度)；
+ConstbarWidth=(光谱.帆布。宽度/dataArray.长度)*2.5；让X=0；常数barWidth=(光谱.帆布.宽度/dataArray。长度)*2.5；让x=0；
+为(让i=0；i<dataArray.长度；我++){ConstbarHeight=dataArray[我]/2；光谱.fillStyle='rgba('+(dataArray[我]+100)+',50,200,0.7)';光谱.fillRect(x，光谱.帆布.高度-barHeight，barWidth，barHeight)；x+=barWidth+1；}为(让我=0；i<dataArray.长度；我++){ConstbarHeight=dataArray[我]/2；光谱.填充TYLE='rgba('+(dataArray[我]+100)+',50,200,0.7)';光谱.fillRect(x，光谱.帆布.高度-barHeight，barWidth，barHeight)；x+=barWidth+1；}
+requestAnimationFrame(visSpectrum)；
+}音频}音频.addEventListener('播放'，visSpectrum)；addEventListener('播放'，visSpectrum)；
+</脚本>
+</身体></超文本标记语言>
