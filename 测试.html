@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔮 父母性别测试 - 神奇的AI预测</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            animation: titlePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes titlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 20px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 3px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        .question-container {
+            display: none;
+            animation: fadeIn 0.5s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .question-container.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .question-text {
+            font-size: 1.4em;
+            color: #333;
+            margin-bottom: 25px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option-btn {
+            background: white;
+            border: 2px solid #e0e0e0;
+            padding: 18px 25px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-btn::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(102,126,234,0.1), transparent);
+            transition: width 0.3s ease;
+        }
+
+        .option-btn:hover::before {
+            width: 100%;
+        }
+
+        .option-btn:hover {
+            border-color: #667eea;
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.2);
+        }
+
+        .option-btn.selected {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-color: transparent;
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .option-icon {
+            font-size: 1.5em;
+            transition: transform 0.3s ease;
+        }
+
+        .option-btn:hover .option-icon {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            flex: 1;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #666;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .result-container {
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.8s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .result-container.active {
+            display: block;
+        }
+
+        .result-icon {
+            font-size: 5em;
+            margin-bottom: 20px;
+            animation: bounce 1s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .result-title {
+            font-size: 2em;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .result-text {
+            font-size: 1.3em;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .analysis-box {
+            background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .analysis-title {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .analysis-item {
+            padding: 8px 0;
+            border-bottom: 1px dashed #ccc;
+            color: #555;
+        }
+
+        .analysis-item:last-child {
+            border-bottom: none;
+        }
+
+        .restart-btn {
+            margin-top: 25px;
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(17, 153, 142, 0.4);
+        }
+
+        .restart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(17, 153, 142, 0.6);
+        }
+
+        /* 字幕样式 */
+        .footer-credit {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-credit p {
+            font-size: 0.85em;
+            color: #888;
+            letter-spacing: 2px;
+            font-weight: 500;
+            opacity: 0.8;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #f0f;
+            position: absolute;
+            animation: confetti-fall 3s linear forwards;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 25px;
+            }
+            .header h1 {
+                font-size: 1.8em;
+            }
+            .question-text {
+                font-size: 1.2em;
+            }
+            .footer-credit p {
+                font-size: 0.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>🔮 父母性别测试</h1>
+        <p class="subtitle">通过AI大数据分析，准确预测您父母的性别</p>
+    </div>
+
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- 问题1 -->
+    <div class="question-container active" id="q1">
+        <span class="question-number">1</span>
+        <div class="question-text">请选择您要测试的父母：</div>
+        <div class="options">
+            <button class="option-btn" onclick="selectOption(1, '妈妈', '👩')">
+                <span class="option-icon">👩</span>
+                <span>妈妈（母亲）</span>
+            </button>
+            <button class="option-btn" onclick="selectOption(1, '爸爸', '👨')">
+                <span class="option-icon">👨</span>
+                <span>爸爸（父亲）</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- 问题2 -->
+    <div class="question-container" id="q2">
+        <span class="question-number">2</span>
+        <div class="question-text">您的<span id="parentName1">父母</span>今天早上吃过早饭了吗？</div>
+        <div class="options">
+            <button class="option-btn" onclick="selectOption(2, '吃了', '🍳')">
+                <span class="option-icon">🍳</span>
+                <span>是的，吃了早饭</span>
+            </button>
+            <button class="option-btn" onclick="selectOption(2, '没吃', '😴')">
+                <span class="option-icon">😴</span>
+                <span>没有，跳过或忘了</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- 问题3 -->
+    <div class="question-container" id="q3">
+        <span class="question-number">3</span>
+        <div class="question-text">您的<span id="parentName2">父母</span>今天中午吃过午饭了吗？</div>
+        <div class="options">
+            <button class="option-btn" onclick="selectOption(3, '吃了', '🍱')">
+                <span class="option-icon">🍱</span>
+                <span>是的，吃了午饭</span>
+            </button>
+            <button class="option-btn" onclick="selectOption(3, '没吃', '⏰')">
+                <span class="option-icon">⏰</span>
+                <span>没有，太忙或不饿</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- 问题4 -->
+    <div class="question-container" id="q4">
+        <span class="question-number">4</span>
+        <div class="question-text">您的<span id="parentName3">父母</span>今天晚上吃过晚饭了吗？</div>
+        <div class="options">
+            <button class="option-btn" onclick="selectOption(4, '吃了', '🍽️')">
+                <span class="option-icon">🍽️</span>
+                <span>是的，吃了晚饭</span>
+            </button>
+            <button class="option-btn" onclick="selectOption(4, '没吃', '🌙')">
+                <span class="option-icon">🌙</span>
+                <span>没有，减肥或加班</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- 导航按钮 -->
+    <div class="nav-buttons" id="navButtons">
+        <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()" style="display: none;">上一题</button>
+        <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>下一题</button>
+    </div>
+
+    <!-- 结果页面 -->
+    <div class="result-container" id="result">
+        <div class="result-icon" id="resultIcon">🎉</div>
+        <div class="result-title" id="resultTitle">测试完成！</div>
+        <div class="result-text" id="resultText"></div>
+        
+        <div class="analysis-box">
+            <div class="analysis-title">📊 AI分析报告</div>
+            <div id="analysisContent"></div>
+        </div>
+        
+        <button class="restart-btn" onclick="restart()">🔄 重新测试</button>
+    </div>
+
+    <!-- 字幕 -->
+    <div class="footer-credit">
+        <p>由亡お开源</p>
+    </div>
+</div>
+
+<script>
+    let currentQuestion = 1;
+    let answers = {};
+    let selectedParent = '';
+
+    function selectOption(question, value, icon) {
+        // 保存答案
+        answers[question] = { value, icon };
+        
+        // 如果是第一题，记录选择的父母
+        if (question === 1) {
+            selectedParent = value;
+            // 更新后续问题中的父母称呼
+            document.getElementById('parentName1').textContent = selectedParent;
+            document.getElementById('parentName2').textContent = selectedParent;
+            document.getElementById('parentName3').textContent = selectedParent;
+        }
+        
+        // 更新UI
+        const container = document.getElementById(`q${question}`);
+        const buttons = container.querySelectorAll('.option-btn');
+        buttons.forEach(btn => {
+            btn.classList.remove('selected');
+            if (btn.textContent.includes(value === '吃了' ? '吃了' : value === '没吃' ? '没有' : value)) {
+                btn.classList.add('selected');
+            }
+        });
+        
+        // 启用下一题按钮
+        document.getElementById('nextBtn').disabled = false;
+        
+        // 自动进入下一题（可选）
+        setTimeout(() => {
+            if (currentQuestion < 4) {
+                nextQuestion();
+            } else {
+                showResult();
+            }
+        }, 500);
+    }
+
+    function updateProgress() {
+        const progress = (currentQuestion / 4) * 100;
+        document.getElementById('progressFill').style.width = progress + '%';
+    }
+
+    function nextQuestion() {
+        if (currentQuestion < 4) {
+            document.getElementById(`q${currentQuestion}`).classList.remove('active');
+            currentQuestion++;
+            document.getElementById(`q${currentQuestion}`).classList.add('active');
+            updateProgress();
+            
+            // 更新按钮状态
+            document.getElementById('prevBtn').style.display = 'inline-block';
+            document.getElementById('nextBtn').disabled = !answers[currentQuestion];
+            
+            if (currentQuestion === 4) {
+                document.getElementById('nextBtn').textContent = '查看结果';
+            }
+        } else {
+            showResult();
+        }
+    }
+
+    function prevQuestion() {
+        if (currentQuestion > 1) {
+            document.getElementById(`q${currentQuestion}`).classList.remove('active');
+            currentQuestion--;
+            document.getElementById(`q${currentQuestion}`).classList.add('active');
+            updateProgress();
+            
+            document.getElementById('nextBtn').textContent = '下一题';
+            document.getElementById('nextBtn').disabled = !answers[currentQuestion];
+            
+            if (currentQuestion === 1) {
+                document.getElementById('prevBtn').style.display = 'none';
+            }
+        }
+    }
+
+    function showResult() {
+        // 隐藏所有问题和按钮
+        for (let i = 1; i <= 4; i++) {
+            document.getElementById(`q${i}`).classList.remove('active');
+        }
+        document.getElementById('navButtons').style.display = 'none';
+        document.getElementById('progressFill').style.width = '100%';
+        
+        // 显示结果
+        document.getElementById('result').classList.add('active');
+        
+        // 生成结果
+        generateResult();
+        
+        // 添加庆祝效果
+        createConfetti();
+    }
+
+    function generateResult() {
+        const parent = selectedParent;
+        const breakfast = answers[2]?.value;
+        const lunch = answers[3]?.value;
+        const dinner = answers[4]?.value;
+        
+        // 计算"性别"（这里是幽默的算法）
+        let gender = '';
+        let genderIcon = '';
+        let description = '';
+        let foodCount = [breakfast, lunch, dinner].filter(x => x === '吃了').length;
+        
+        // 幽默的"预测逻辑"
+        if (parent === '妈妈') {
+            if (foodCount >= 2) {
+                gender = '绝对是妈妈（女性）';
+                genderIcon = '👩';
+                description = '根据AI分析，规律饮食、记得按时吃饭的父母，99.99%概率是女性，也就是妈妈！这完全符合母亲细心照顾家庭的特征。';
+            } else {
+                gender = '可能是忙碌的妈妈';
+                genderIcon = '💃';
+                description = '虽然饮食不规律，但关心孩子测试父母性别的行为，强烈暗示这是位忙碌但充满爱心的妈妈！';
+            }
+        } else {
+            if (foodCount === 3) {
+                gender = '可能是爸爸（男性）';
+                genderIcon = '👨';
+                description = '令人惊讶！一位记得吃三餐的爸爸！这种规律性在男性中较为罕见，建议您再次确认这是否真的是爸爸。';
+            } else if (foodCount === 0) {
+                gender = '确认是爸爸（男性）';
+                genderIcon = '🍺';
+                description = '完全符合爸爸特征：忘记吃饭、生活不规律、可能靠咖啡或啤酒续命。AI置信度：99.9%';
+            } else {
+                gender = '大概率是爸爸';
+                genderIcon = '👨‍💼';
+                description = '饮食不规律但偶尔记得吃饭，符合典型爸爸的工作狂特征。建议检查他的冰箱，可能只有啤酒和外卖。';
+            }
+        }
+        
+        // 特殊彩蛋
+        if (breakfast === '没吃' && lunch === '没吃' && dinner === '吃了') {
+            description += '<br><br>🍖 <b>特殊发现</b>：这是一位"晚餐暴食型"家长，建议关注其夜宵习惯！';
+        } else if (breakfast === '吃了' && lunch === '吃了' && dinner === '吃了') {
+            description += '<br><br>🌟 <b>健康认证</b>：三餐规律，无论男女，这都是位懂得照顾自己的优秀家长！';
+        }
+        
+        document.getElementById('resultIcon').textContent = genderIcon;
+        document.getElementById('resultTitle').textContent = `测试结果：${gender}`;
+        document.getElementById('resultText').innerHTML = description;
+        
+        // 生成分析报告
+        const analysisHTML = `
+            <div class="analysis-item">👤 测试对象：${parent}</div>
+            <div class="analysis-item">🍳 早餐状态：${breakfast === '吃了' ? '✅ 已进食' : '❌ 未进食'}</div>
+            <div class="analysis-item">🍱 午餐状态：${lunch === '吃了' ? '✅ 已进食' : '❌ 未进食'}</div>
+            <div class="analysis-item">🍽️ 晚餐状态：${dinner === '吃了' ? '✅ 已进食' : '❌ 未进食'}</div>
+            <div class="analysis-item">📈 饮食规律指数：${(foodCount/3*100).toFixed(0)}%</div>
+            <div class="analysis-item">🎯 AI置信度：${(85 + Math.random()*14).toFixed(1)}%</div>
+        `;
+        document.getElementById('analysisContent').innerHTML = analysisHTML;
+    }
+
+    function createConfetti() {
+        const colors = ['#667eea', '#764ba2', '#f093fb', '#f5576c', '#4facfe', '#00f2fe'];
+        for (let i = 0; i < 50; i++) {
+            setTimeout(() => {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 4000);
+            }, i * 50);
+        }
+    }
+
+    function restart() {
+        currentQuestion = 1;
+        answers = {};
+        selectedParent = '';
+        
+        // 重置UI
+        for (let i = 1; i <= 4; i++) {
+            document.getElementById(`q${i}`).classList.remove('active');
+            const buttons = document.getElementById(`q${i}`).querySelectorAll('.option-btn');
+            buttons.forEach(btn => btn.classList.remove('selected'));
+        }
+        document.getElementById('q1').classList.add('active');
+        
+        document.getElementById('result').classList.remove('active');
+        document.getElementById('navButtons').style.display = 'flex';
+        document.getElementById('prevBtn').style.display = 'none';
+        document.getElementById('nextBtn').textContent = '下一题';
+        document.getElementById('nextBtn').disabled = true;
+        
+        document.getElementById('parentName1').textContent = '父母';
+        document.getElementById('parentName2').textContent = '父母';
+        document.getElementById('parentName3').textContent = '父母';
+        
+        updateProgress();
+    }
+
+    // 初始化
+    updateProgress();
+</script>
+
+</body>
+</html>
